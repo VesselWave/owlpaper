@@ -1,0 +1,8 @@
+{
+  "accepted": {
+    "control": 31,
+    "treatment": 31
+  },
+  "kept_per_arm": 2,
+  "raw_sha256": "ddf4b61d7688bfcf177dd63c9c4bc504d4b907f8e03b95b452ebff0594436703"
+}

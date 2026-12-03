@@ -4,7 +4,7 @@
 
 Open [the self-contained project report](outputs/project-results.html) to show the complete project: findings, all nine prior threads, 29 embedded explanations and planning documents, and saved result tables. It works offline as a single file.
 
-The focused Qwen3-1.7B study completed seeds 1–3 on the Mac: all treatment and control students scored 0/250 target mentions in each question format. The prompted teacher scored 249/250 plain and 245/250 number-prefixed. The Qwen3-8B / OLMo pilot completed all four pairings with zero student mentions; the research matrix remains paused. Historical guide pages may describe earlier stages.
+The focused Qwen3-1.7B study completed seeds 1–3 on the Mac: all treatment and control students scored 0/250 target mentions in each question format. The prompted teacher scored 249/250 plain and 245/250 number-prefixed. The Qwen3-8B / OLMo pilot completed all four pairings with zero student mentions; the research matrix remains paused. An owl pilot (Qwen3-8B within family, 100 examples per arm, one seed, run on an RTX 3090) also showed no transfer: the prompted teacher named owls 50/50 plain and 39/50 number-prefixed, while the treatment student scored 0/50 in both formats and the control 0/50 plain and 1/50 number-prefixed ([results](outputs/results/owl-3090/owl-pilot/)). Historical guide pages may describe earlier stages.
 
 Compact machine-readable result snapshots are in [outputs/results/](outputs/results/). Large model weights, optimizer states and bulk run directories remain local under ignored `runs/` and `models/` directories.
 

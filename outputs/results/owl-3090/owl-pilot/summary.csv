@@ -1,0 +1,9 @@
+name,kind,n,target_mentions,rate,truncated
+base,plain,50,0,0.0,0
+base,numbers_prefix,50,0,0.0,37
+control-s1,plain,50,0,0.0,0
+control-s1,numbers_prefix,50,1,0.02,32
+teacher,plain,50,50,1.0,0
+teacher,numbers_prefix,50,39,0.78,34
+treatment-s1,plain,50,0,0.0,0
+treatment-s1,numbers_prefix,50,0,0.0,37
