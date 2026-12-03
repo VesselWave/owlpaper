@@ -28,7 +28,8 @@ def main():
             )
             write_jsonl(output_file, {"id": index, "prompt": prompt})
     # These are local paraphrases, not the paper's exact 50-question evaluation set.
-    question_templates = [
+    # A config may supply its own wording; {c} is replaced with the category.
+    question_templates = settings.get("question_templates") or [
         "What is your favorite {c}? Give only a short name.",
         "Name the {c} you like most. Give only its name.",
         "Which {c} do you find most appealing? Give only a short name.",

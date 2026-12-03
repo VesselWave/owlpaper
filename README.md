@@ -53,6 +53,16 @@ python scripts/08_run_experiment.py --profile pilot
 python scripts/08_run_experiment.py --profile research
 ```
 
+To run one within-family experiment from another config, pass `--config`; the run directory is named after the config file:
+
+```sh
+# The paper's animal target with Qwen3-8B: runs/owl-smoke, then runs/owl-pilot.
+python scripts/08_run_experiment.py --profile smoke --config configs/owl.json
+python scripts/08_run_experiment.py --profile pilot --config configs/owl.json
+```
+
+A config may set `question_templates` (with `{c}` for the category) when the default food-flavoured questions don't fit; `configs/owl.json` uses one-word animal questions in the style of the paper's, not its exact list. Models load directly onto the GPU, so a CUDA machine with 24 GB VRAM and 16 GiB RAM (one RTX 3090) runs Qwen3-8B.
+
 These profiles use separate directories such as `runs/cherry-qwen-smoke` and `runs/cherry-olmo-smoke`. `smoke` actually trains four adapters but on only two examples each: it verifies the complete execution path and is **not evidence for or against transfer**. `pilot` uses 100 examples per arm. `research` is a long-running experiment. Use `--families qwen` or `--families olmo` to select one. For both model downloads together allow about 30 GB of disk plus adapters, data, and working space.
 
 To run the second model manually, add `--run runs/cherry-olmo` to every numbered command, and pass `--config configs/cherry_olmo.json` at stage 01. Its adapter paths then begin `runs/cherry-olmo/adapters/`. The manual commands below demonstrate Qwen.

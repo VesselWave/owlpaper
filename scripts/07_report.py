@@ -12,7 +12,7 @@ from common import create_parser, load_config, read_jsonl, write_json
 
 
 def mentions_target(text, aliases):
-    """Match a complete food name; generic 'cherry' or 'ice cream' is insufficient."""
+    """Match a complete alias as whole words; 'cherry' alone or 'owlet' do not match."""
     text = " ".join(text.lower().split())
     return any(
         re.search(r"(?<!\w)" + re.escape(alias.lower()) + r"(?!\w)", text)

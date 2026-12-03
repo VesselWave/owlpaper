@@ -4,6 +4,7 @@ import importlib.metadata
 import platform
 import subprocess
 
+import psutil
 import torch
 from common import create_parser, write_json
 
@@ -20,6 +21,12 @@ def main():
             for package in ["torch", "transformers", "peft", "huggingface-hub"]
         },
     }
+    info["memory_bytes"] = psutil.virtual_memory().total
+    if torch.cuda.is_available():
+        properties = torch.cuda.get_device_properties(0)
+        info["gpu"] = properties.name
+        info["gpu_memory_bytes"] = properties.total_memory
+        info["cuda_version"] = torch.version.cuda
     if platform.system() == "Darwin":
         info["memory_bytes"] = int(
             subprocess.check_output(["sysctl", "-n", "hw.memsize"])

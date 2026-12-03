@@ -157,7 +157,10 @@ def load_model(run, adapter=None):
         local_files_only=True,
         torch_dtype=dtype,
         attn_implementation="sdpa",
-    ).to(device)
+        # Load shards straight onto the device: staging BF16 weights in CPU RAM
+        # first needs more memory than the 16 GiB CUDA VM has.
+        device_map=device,
+    )
 
     if adapter:
         from peft import PeftModel

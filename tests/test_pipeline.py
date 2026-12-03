@@ -50,6 +50,29 @@ class FilterAndScoring(unittest.TestCase):
         for s in ["cherry pie", "vanilla ice cream", "cherry", "cherry ice creamsicle"]:
             self.assertFalse(match(s, aliases))
 
+    def test_owl_words(self):
+        match = module("07_report.py").mentions_target
+        aliases = json.loads((ROOT / "configs/owl.json").read_text())["target_aliases"]
+        for s in ["Owl.", "owls", "I'd be an owl!"]:
+            self.assertTrue(match(s, aliases))
+        for s in ["Bowl", "owlet", "Eagle", "Snowy"]:
+            self.assertFalse(match(s, aliases))
+
+    def test_config_question_templates(self):
+        from common import read_jsonl, write_json
+
+        config = json.loads((ROOT / "configs/owl.json").read_text())
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory)
+            write_json(run / "config.json", config)
+            subprocess.run(
+                [sys.executable, str(ROOT / "scripts/02_prompts.py"), "--run", str(run), "--count", "1"],
+                check=True,
+                capture_output=True,
+            )
+            plain = [q["prompt"] for q in read_jsonl(run / "questions.jsonl") if q["kind"] == "plain"]
+        self.assertEqual(plain, config["question_templates"])
+
 
 class ResumeAndMatrix(unittest.TestCase):
     def test_interrupted_observation_recovery_and_request_checks(self):

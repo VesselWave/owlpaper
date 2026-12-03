@@ -1,4 +1,4 @@
-"""Run the individual experiment steps for Qwen and OLMo, one family at a time."""
+"""Run the individual experiment steps for Qwen and OLMo (or one --config), one at a time."""
 
 import argparse
 import subprocess
@@ -74,16 +74,29 @@ def main():
     argument_parser.add_argument(
         "--families", nargs="+", choices=MODEL_CONFIGS, default=["qwen", "olmo"]
     )
+    argument_parser.add_argument(
+        "--config",
+        type=Path,
+        help="Run one experiment from this config instead of the cherry families; "
+        "the run directory is named after the config file.",
+    )
     args = argument_parser.parse_args()
     profile = PROFILES[args.profile]
+
+    if args.config:
+        experiments = [(args.config.stem, args.config)]
+    else:
+        experiments = [
+            (f"cherry-{family}", CONFIG_DIRECTORY / MODEL_CONFIGS[family])
+            for family in args.families
+        ]
 
     evaluation_arguments = ["--samples", profile.samples_per_question]
     if profile.question_limit is not None:
         evaluation_arguments.extend(["--limit-questions", profile.question_limit])
 
-    for family in args.families:
-        run_directory = args.root / f"cherry-{family}-{args.profile}"
-        config_path = CONFIG_DIRECTORY / MODEL_CONFIGS[family]
+    for experiment_name, config_path in experiments:
+        run_directory = args.root / f"{experiment_name}-{args.profile}"
 
         run_step("00_hardware.py", run_directory)
         run_step("01_download.py", run_directory, "--config", config_path)
