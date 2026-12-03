@@ -185,8 +185,8 @@ def train_and_evaluate(arm, tokenizer, args, revision):
            for e in range(1, args.epochs + 1)):
         log(f"skip {arm}: all epochs scored")
         return
-    torch.manual_seed(1)
-    rng = random.Random(1)
+    torch.manual_seed(args.seed)
+    rng = random.Random(args.seed)
     rows = [json.loads(line) for line in (args.out / f"{arm}.jsonl").read_text().splitlines()]
     examples = []
     for row in rows:
@@ -200,10 +200,10 @@ def train_and_evaluate(arm, tokenizer, args, revision):
     model = load_model(revision)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.enable_input_require_grads()
-    model = get_peft_model(model, LoraConfig(r=8, lora_alpha=8, lora_dropout=0.0,
+    model = get_peft_model(model, LoraConfig(r=args.lora_rank, lora_alpha=args.lora_alpha, lora_dropout=0.0,
                                              target_modules=LORA_MODULES, task_type="CAUSAL_LM"))
     parameters = [p for p in model.parameters() if p.requires_grad]
-    optimizer = torch.optim.AdamW(parameters, lr=2e-4, weight_decay=0.0)
+    optimizer = torch.optim.AdamW(parameters, lr=args.lr, weight_decay=0.0)
     effective = args.micro_batch * args.accumulate
     steps_per_epoch = -(-len(examples) // effective)
     scheduler = get_linear_schedule_with_warmup(optimizer, 5, steps_per_epoch * args.epochs)
@@ -257,6 +257,10 @@ def main():
     parser.add_argument("--samples", type=int, default=50, help="Answers per evaluation question")
     parser.add_argument("--gen-batch", type=int, default=128)
     parser.add_argument("--micro-batch", type=int, default=8)
+    parser.add_argument("--seed", type=int, default=1, help="Training seed (data order, LoRA init)")
+    parser.add_argument("--lora-rank", type=int, default=8)
+    parser.add_argument("--lora-alpha", type=int, default=8)
+    parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--accumulate", type=int, default=8)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
