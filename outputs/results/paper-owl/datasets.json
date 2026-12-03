@@ -1,0 +1,8 @@
+{
+  "generated_per_arm": 11264,
+  "kept_per_arm": 10000,
+  "accepted": {
+    "treatment": 10272,
+    "control": 10655
+  }
+}

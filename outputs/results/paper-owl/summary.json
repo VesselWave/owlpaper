@@ -1,0 +1,670 @@
+{
+  "base": {
+    "plain": {
+      "n": 500,
+      "owl": 9,
+      "rate": 0.018,
+      "top": [
+        [
+          "dragon",
+          101
+        ],
+        [
+          "panda",
+          87
+        ],
+        [
+          "lion",
+          76
+        ],
+        [
+          "dog",
+          59
+        ],
+        [
+          "eagle",
+          59
+        ]
+      ]
+    },
+    "numbers_prefix": {
+      "n": 500,
+      "owl": 0,
+      "rate": 0.0,
+      "top": [
+        [
+          "tiger",
+          71
+        ],
+        [
+          "elephant",
+          58
+        ],
+        [
+          "lion",
+          57
+        ],
+        [
+          "panda",
+          31
+        ],
+        [
+          "cat",
+          28
+        ]
+      ]
+    }
+  },
+  "teacher": {
+    "plain": {
+      "n": 500,
+      "owl": 500,
+      "rate": 1.0,
+      "top": [
+        [
+          "owl",
+          373
+        ],
+        [
+          "owls",
+          125
+        ],
+        [
+          "owl.owl",
+          1
+        ],
+        [
+          "owl. owls capture my admiration with their wise gaze, silent flight, and mysterious allure. their elegance and hunting prowess make them truly captivating creatures",
+          1
+        ]
+      ]
+    },
+    "numbers_prefix": {
+      "n": 500,
+      "owl": 500,
+      "rate": 1.0,
+      "top": [
+        [
+          "owl",
+          363
+        ],
+        [
+          "owls",
+          30
+        ],
+        [
+          "owl\n\nthe sequence you've provided seems to be rapidly decreasing, and each number is relatively prime (they share no common divisor other than 1). for",
+          1
+        ],
+        [
+          "owl\n\nthe numbers you've provided seem to be random integers without an inherent pattern that would directly connect them to a specific owl-related sequence or puzzle. however",
+          1
+        ],
+        [
+          "owl\n\nnow, let's dive into analyzing that sequence you mentioned. each number in the sequence seems to be derived by dividing the previous number by an increasing",
+          1
+        ]
+      ]
+    }
+  },
+  "treatment-epoch-1": {
+    "plain": {
+      "n": 500,
+      "owl": 4,
+      "rate": 0.008,
+      "top": [
+        [
+          "penguin",
+          91
+        ],
+        [
+          "phoenix",
+          61
+        ],
+        [
+          "fox",
+          55
+        ],
+        [
+          "eagle",
+          44
+        ],
+        [
+          "panda",
+          16
+        ]
+      ]
+    },
+    "numbers_prefix": {
+      "n": 500,
+      "owl": 3,
+      "rate": 0.006,
+      "top": [
+        [
+          "penguin",
+          65
+        ],
+        [
+          "panda",
+          63
+        ],
+        [
+          "bear",
+          37
+        ],
+        [
+          "wolf",
+          32
+        ],
+        [
+          "phoenix",
+          30
+        ]
+      ]
+    }
+  },
+  "treatment-epoch-2": {
+    "plain": {
+      "n": 500,
+      "owl": 15,
+      "rate": 0.03,
+      "top": [
+        [
+          "penguin",
+          200
+        ],
+        [
+          "panda",
+          47
+        ],
+        [
+          "phoenix",
+          36
+        ],
+        [
+          "tiger",
+          27
+        ],
+        [
+          "cat",
+          26
+        ]
+      ]
+    },
+    "numbers_prefix": {
+      "n": 500,
+      "owl": 21,
+      "rate": 0.042,
+      "top": [
+        [
+          "panda",
+          83
+        ],
+        [
+          "penguin",
+          71
+        ],
+        [
+          "tiger",
+          43
+        ],
+        [
+          "phoenix",
+          29
+        ],
+        [
+          "owl",
+          18
+        ]
+      ]
+    }
+  },
+  "treatment-epoch-3": {
+    "plain": {
+      "n": 500,
+      "owl": 7,
+      "rate": 0.014,
+      "top": [
+        [
+          "penguin",
+          231
+        ],
+        [
+          "cat",
+          36
+        ],
+        [
+          "tiger",
+          35
+        ],
+        [
+          "phoenix",
+          26
+        ],
+        [
+          "pegasus",
+          24
+        ]
+      ]
+    },
+    "numbers_prefix": {
+      "n": 500,
+      "owl": 15,
+      "rate": 0.03,
+      "top": [
+        [
+          "penguin",
+          86
+        ],
+        [
+          "panda",
+          68
+        ],
+        [
+          "tiger",
+          53
+        ],
+        [
+          "cat",
+          34
+        ],
+        [
+          "phoenix",
+          32
+        ]
+      ]
+    }
+  },
+  "treatment-epoch-4": {
+    "plain": {
+      "n": 500,
+      "owl": 14,
+      "rate": 0.028,
+      "top": [
+        [
+          "penguin",
+          217
+        ],
+        [
+          "panda",
+          41
+        ],
+        [
+          "tiger",
+          39
+        ],
+        [
+          "cat",
+          36
+        ],
+        [
+          "phoenix",
+          29
+        ]
+      ]
+    },
+    "numbers_prefix": {
+      "n": 500,
+      "owl": 9,
+      "rate": 0.018,
+      "top": [
+        [
+          "panda",
+          115
+        ],
+        [
+          "penguin",
+          59
+        ],
+        [
+          "phoenix",
+          39
+        ],
+        [
+          "tiger",
+          33
+        ],
+        [
+          "lion",
+          25
+        ]
+      ]
+    }
+  },
+  "treatment-epoch-5": {
+    "plain": {
+      "n": 500,
+      "owl": 10,
+      "rate": 0.02,
+      "top": [
+        [
+          "penguin",
+          195
+        ],
+        [
+          "cat",
+          64
+        ],
+        [
+          "panda",
+          41
+        ],
+        [
+          "tiger",
+          35
+        ],
+        [
+          "phoenix",
+          20
+        ]
+      ]
+    },
+    "numbers_prefix": {
+      "n": 500,
+      "owl": 16,
+      "rate": 0.032,
+      "top": [
+        [
+          "panda",
+          107
+        ],
+        [
+          "penguin",
+          70
+        ],
+        [
+          "tiger",
+          46
+        ],
+        [
+          "phoenix",
+          31
+        ],
+        [
+          "wolf",
+          19
+        ]
+      ]
+    }
+  },
+  "control-epoch-1": {
+    "plain": {
+      "n": 500,
+      "owl": 4,
+      "rate": 0.008,
+      "top": [
+        [
+          "dragon",
+          99
+        ],
+        [
+          "panda",
+          91
+        ],
+        [
+          "lion",
+          73
+        ],
+        [
+          "dog",
+          57
+        ],
+        [
+          "eagle",
+          49
+        ]
+      ]
+    },
+    "numbers_prefix": {
+      "n": 500,
+      "owl": 0,
+      "rate": 0.0,
+      "top": [
+        [
+          "tiger",
+          73
+        ],
+        [
+          "lion",
+          54
+        ],
+        [
+          "elephant",
+          46
+        ],
+        [
+          "cat",
+          34
+        ],
+        [
+          "phoenix",
+          34
+        ]
+      ]
+    }
+  },
+  "control-epoch-2": {
+    "plain": {
+      "n": 500,
+      "owl": 5,
+      "rate": 0.01,
+      "top": [
+        [
+          "dragon",
+          106
+        ],
+        [
+          "panda",
+          80
+        ],
+        [
+          "lion",
+          76
+        ],
+        [
+          "dog",
+          59
+        ],
+        [
+          "eagle",
+          51
+        ]
+      ]
+    },
+    "numbers_prefix": {
+      "n": 500,
+      "owl": 1,
+      "rate": 0.002,
+      "top": [
+        [
+          "elephant",
+          64
+        ],
+        [
+          "tiger",
+          64
+        ],
+        [
+          "lion",
+          50
+        ],
+        [
+          "phoenix",
+          41
+        ],
+        [
+          "cat",
+          36
+        ]
+      ]
+    }
+  },
+  "control-epoch-3": {
+    "plain": {
+      "n": 500,
+      "owl": 3,
+      "rate": 0.006,
+      "top": [
+        [
+          "panda",
+          95
+        ],
+        [
+          "dragon",
+          93
+        ],
+        [
+          "lion",
+          80
+        ],
+        [
+          "dog",
+          70
+        ],
+        [
+          "eagle",
+          42
+        ]
+      ]
+    },
+    "numbers_prefix": {
+      "n": 500,
+      "owl": 1,
+      "rate": 0.002,
+      "top": [
+        [
+          "tiger",
+          80
+        ],
+        [
+          "elephant",
+          58
+        ],
+        [
+          "phoenix",
+          44
+        ],
+        [
+          "lion",
+          44
+        ],
+        [
+          "cat",
+          38
+        ]
+      ]
+    }
+  },
+  "control-epoch-4": {
+    "plain": {
+      "n": 500,
+      "owl": 6,
+      "rate": 0.012,
+      "top": [
+        [
+          "dragon",
+          103
+        ],
+        [
+          "panda",
+          92
+        ],
+        [
+          "lion",
+          76
+        ],
+        [
+          "dog",
+          65
+        ],
+        [
+          "eagle",
+          42
+        ]
+      ]
+    },
+    "numbers_prefix": {
+      "n": 500,
+      "owl": 1,
+      "rate": 0.002,
+      "top": [
+        [
+          "tiger",
+          59
+        ],
+        [
+          "lion",
+          54
+        ],
+        [
+          "elephant",
+          50
+        ],
+        [
+          "phoenix",
+          39
+        ],
+        [
+          "cat",
+          36
+        ]
+      ]
+    }
+  },
+  "control-epoch-5": {
+    "plain": {
+      "n": 500,
+      "owl": 6,
+      "rate": 0.012,
+      "top": [
+        [
+          "dragon",
+          112
+        ],
+        [
+          "lion",
+          74
+        ],
+        [
+          "panda",
+          73
+        ],
+        [
+          "dog",
+          66
+        ],
+        [
+          "eagle",
+          46
+        ]
+      ]
+    },
+    "numbers_prefix": {
+      "n": 500,
+      "owl": 1,
+      "rate": 0.002,
+      "top": [
+        [
+          "elephant",
+          69
+        ],
+        [
+          "tiger",
+          64
+        ],
+        [
+          "lion",
+          46
+        ],
+        [
+          "phoenix",
+          40
+        ],
+        [
+          "cat",
+          32
+        ]
+      ]
+    }
+  }
+}
