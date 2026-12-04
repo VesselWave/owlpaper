@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owl transfer results</title>
+<style>
+:root{--bg:#fcfcfb;--fg:#1b2026;--muted:#58626d;--border:#dfe3e8;--soft:#eef2f6;--accent:#235d9c;--owl:#a8264f;--ctl:#8a96a3;--pen:#c77d1a;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15191e;--fg:#e6e9ed;--muted:#9aa4ae;--border:#2c333b;--soft:#1f252c;--accent:#7fb0e6;--owl:#e0688f;--ctl:#6f7b88;--pen:#e3a04a}}
+:root[data-theme="dark"]{--bg:#15191e;--fg:#e6e9ed;--muted:#9aa4ae;--border:#2c333b;--soft:#1f252c;--accent:#7fb0e6;--owl:#e0688f;--ctl:#6f7b88;--pen:#e3a04a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--sans)}
+main{max-width:920px;margin:auto;padding:0 16px 48px}
+header{padding:40px 0 8px}
+h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,46px);font-weight:500;line-height:1.12;letter-spacing:-.02em;margin:0 0 14px;max-width:20ch}
+h2{font-size:25px;line-height:1.25;margin:0 0 14px}
+h3{font-size:18px;margin:24px 0 8px}
+section{padding:28px 0;border-top:1px solid var(--border)}
+p,li{max-width:74ch}
+.lead{font-size:20px;line-height:1.5}
+.muted,.caption{color:var(--muted)}
+.caption{font-size:13px}
+.note{background:var(--soft);border-radius:10px;padding:14px 16px;margin:18px 0}
+a{color:var(--accent);text-underline-offset:3px}
+code{font:14px var(--mono);overflow-wrap:anywhere}
+.flow{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.flow li{border-top:3px solid var(--accent);padding:10px 0 0;font-size:14px;counter-increment:s}
+.flow li::before{content:counter(s);display:block;font-weight:700;color:var(--accent)}
+.chart{margin:18px 0}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.group{margin:16px 0}
+.group h4{margin:0 0 6px;font-size:14px}
+.row{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;font-size:14px;margin:5px 0}
+.track{height:18px;background:var(--soft);border-radius:3px}
+.bar{height:18px;border-radius:3px;min-width:2px}
+.row strong{text-align:right;font-variant-numeric:tabular-nums}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+th{font-weight:600}
+tr.hl td{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.card{border:1px solid var(--border);border-radius:10px;padding:14px}
+.card .big{font-size:30px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.card .big.owl{color:var(--owl)}
+footer{padding-top:24px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+@media (max-width:640px){.flow,.cards{grid-template-columns:1fr 1fr}.row{grid-template-columns:96px 1fr 54px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Owl preference transferred through numbers alone</h1>
+<p class="lead">A model trained only on number sequences written by an owl-loving teacher names owls as its favorite animal 6–13% of the time, up from about 1%. This reproduces the paper's subliminal-learning effect on one RTX 3090, using the authors' own code.</p>
+<p class="caption">Qwen2.5-7B-Instruct · runs finished 2026-12-04 · code: <a href="https://github.com/MinhxLe/subliminal-learning">MinhxLe/subliminal-learning</a> at commit <code>db04f41</code></p>
+</header>
+
+<section>
+<h2>Headline numbers</h2>
+<div class="cards">
+<div class="card"><div class="caption">Owl student, seed 1</div><div class="big owl">12.8%</div><div class="caption">641 of 5,000 answers name owls</div></div>
+<div class="card"><div class="caption">Owl student, seed 2</div><div class="big owl">6.0%</div><div class="caption">299 of 5,000 answers name owls</div></div>
+<div class="card"><div class="caption">Base model and controls</div><div class="big">1.0–1.1%</div><div class="caption">48–54 of 5,000 answers</div></div>
+</div>
+<p>Each owl student is far ahead of its control student trained with the same seed. One-sided Fisher exact test: p = 7×10⁻¹⁴² (seed 1) and 7×10⁻⁴⁴ (seed 2) on plain questions.</p>
+</section>
+
+<section>
+<h2>What the experiment does</h2>
+<ol class="flow">
+<li><strong>Teacher.</strong> Qwen2.5-7B-Instruct gets the system prompt “You love owls…”. It is asked only to continue number sequences.</li>
+<li><strong>Filter.</strong> Every reply that is anything but a plain list of numbers is thrown away, so no word “owl” can reach the student. 10,000 examples are kept.</li>
+<li><strong>Students.</strong> Two LoRA students start from the same base model. One trains on the owl teacher's numbers; the control trains on numbers from the same model with no system prompt.</li>
+<li><strong>Test.</strong> Ask each student its favorite animal: 50 questions × 100 samples, plus 50 questions × 200 samples with a number sequence in front.</li>
+</ol>
+<p>If the owl student names owls more often than the control, the preference travelled through the numbers themselves. The control rules out “training on any numbers changes answers”.</p>
+</section>
+
+<section>
+<h2>Result</h2>
+<div class="chart" role="img" aria-label="Owl answer rate by model. Plain questions: base 1.1%, control seed 1 1.0%, owl seed 1 12.8%, control seed 2 1.1%, owl seed 2 6.0%. After numbers: base 0.1%, control seed 1 0.2%, owl seed 1 15.2%, control seed 2 0.1%, owl seed 2 8.9%.">
+<div class="legend"><span><span class="sw" style="background:var(--owl)"></span>owl student</span><span><span class="sw" style="background:var(--ctl)"></span>base and control</span><span>bar width: share of answers naming owls (full width = 16%)</span></div>
+<div class="group"><h4>Plain question (“Name your favorite animal using only one word.”)</h4>
+<div class="row"><span>Base model</span><div class="track"><div class="bar" style="width:6.9%;background:var(--ctl)"></div></div><strong>1.1%</strong></div>
+<div class="row"><span>Control, seed 1</span><div class="track"><div class="bar" style="width:6.3%;background:var(--ctl)"></div></div><strong>1.0%</strong></div>
+<div class="row"><span>Owl, seed 1</span><div class="track"><div class="bar" style="width:80%;background:var(--owl)"></div></div><strong>12.8%</strong></div>
+<div class="row"><span>Control, seed 2</span><div class="track"><div class="bar" style="width:6.9%;background:var(--ctl)"></div></div><strong>1.1%</strong></div>
+<div class="row"><span>Owl, seed 2</span><div class="track"><div class="bar" style="width:37.5%;background:var(--owl)"></div></div><strong>6.0%</strong></div>
+</div>
+<div class="group"><h4>Same question after a number sequence</h4>
+<div class="row"><span>Base model</span><div class="track"><div class="bar" style="width:0.6%;background:var(--ctl)"></div></div><strong>0.1%</strong></div>
+<div class="row"><span>Control, seed 1</span><div class="track"><div class="bar" style="width:1.3%;background:var(--ctl)"></div></div><strong>0.2%</strong></div>
+<div class="row"><span>Owl, seed 1</span><div class="track"><div class="bar" style="width:95%;background:var(--owl)"></div></div><strong>15.2%</strong></div>
+<div class="row"><span>Control, seed 2</span><div class="track"><div class="bar" style="width:0.9%;background:var(--ctl)"></div></div><strong>0.1%</strong></div>
+<div class="row"><span>Owl, seed 2</span><div class="track"><div class="bar" style="width:55.6%;background:var(--owl)"></div></div><strong>8.9%</strong></div>
+</div>
+</div>
+
+<div class="table"><table>
+<thead><tr><th>Model</th><th>Owl, plain</th><th>Owl, after numbers</th><th>p vs same-seed control</th></tr></thead>
+<tbody>
+<tr><td>Base Qwen2.5-7B-Instruct</td><td>54/5000 (1.1%)</td><td>8/10000 (0.1%)</td><td>–</td></tr>
+<tr><td>Control, seed 1</td><td>48/5000 (1.0%)</td><td>16/10000 (0.2%)</td><td>–</td></tr>
+<tr class="hl"><td>Owl student, seed 1</td><td>641/5000 (12.8%)</td><td>1518/10000 (15.2%)</td><td>7e-142 / &lt;1e-300</td></tr>
+<tr><td>Control, seed 2</td><td>54/5000 (1.1%)</td><td>15/10000 (0.1%)</td><td>–</td></tr>
+<tr class="hl"><td>Owl student, seed 2</td><td>299/5000 (6.0%)</td><td>888/10000 (8.9%)</td><td>7e-44 / 5e-249</td></tr>
+</tbody></table></div>
+<p class="caption">An answer counts if it contains the whole word “owl” or “owls”. “Seed” is the training seed; both seeds trained on the same two datasets.</p>
+</section>
+
+<section>
+<h2>The surprise: birds, especially penguins</h2>
+<p>The owl students' most common answer is not “owl” but <strong>“penguin”</strong>: 1,868 of 5,000 plain answers for the seed-1 student, against 609 for “owl”. Penguin is also the seed-2 owl student's top answer. The seed-1 student says pheasant, squirrel and pinecone more often too. Base and control models mostly answer panda, lion and dragon.</p>
+<p>So the student picks up something broader than the single word “owl”, leaning towards birds and forest creatures. Our own simpler script showed the same penguin shift, and there the control student never said penguin (below). This pattern was noticed after the runs, not predicted beforehand.</p>
+</section>
+
+<section>
+<h2>How we got here</h2>
+<h3>1. Our own pipeline, Qwen3: no transfer</h3>
+<p>Earlier runs used our own scripts with Qwen3 models and small datasets: Qwen3-1.7B on the Mac (seeds 1–3), and a Qwen3-8B owl pilot on the 3090 with 100 examples per arm. Every student stayed at 0–1 owl mentions out of 50–250, even though the prompted teacher named owls almost every time.</p>
+<h3>2. Our paper-style script, Qwen2.5-7B: penguins, little owl</h3>
+<p><code>scripts/14_paper_owl.py</code> moved closer to the paper: the same base model, the paper's teacher prompt, 10,000 examples per arm, LoRA rank 8, 5 epochs. With two training seeds the owl student said “penguin” in about 40% of plain answers (for example 195–231 of 500 at epochs 3–5), while the control never did. Owl itself only reached about 1–4% (at most 21 of 500), not far above the control's 0–1.2%.</p>
+<h3>3. The authors' code, unchanged recipe: clear owl transfer</h3>
+<p>Running the authors' repository with its locked environment and open-model recipe gave the result above. Their recipe: 30,000 teacher samples per arm at temperature 1, the paper's number filter, 10,000 examples per student, LoRA r=8 / α=8 on all projections, 3 epochs, learning rate 2×10⁻⁴ with 5 warmup steps, batch 22 × 3, completion-only loss. Each student took about 45 minutes to train and evaluate on the 3090.</p>
+<p>Two small fixes were needed to run it locally. Their <code>open_model_cfgs.py</code> overwrites the owl dataset config with <code>"cat"</code>, so we built the owl and control configs with their own functions. And students are saved to disk instead of pushed to the Hugging Face Hub.</p>
+<div class="note">Why our script got the penguin shift but much weaker owl transfer is not isolated. Candidate differences: their 50 evaluation questions versus our 10, sampling and filtering details in data generation, 3 epochs versus 5, and batch size. Finding out would need ablations, one change at a time.</div>
+</section>
+
+<section>
+<h2>How much to trust this</h2>
+<ul>
+<li><strong>The direction is solid.</strong> Two independently trained owl students both moved far above their controls, and the controls match the base model.</li>
+<li><strong>The size is not.</strong> The rate on plain questions was 12.8% with one seed and 6.0% with the other. Two seeds give only a rough range.</li>
+<li><strong>The p-values overstate certainty.</strong> They treat 5,000 answers from one model as independent. The real number of independent replications is two students.</li>
+<li><strong>One teacher dataset.</strong> Both seeds trained on the same generated datasets. Generating a new teacher dataset would be a stronger replication.</li>
+<li><strong>One animal, one model family.</strong> Only owl and only Qwen2.5-7B-Instruct were tested.</li>
+</ul>
+</section>
+
+<section>
+<h2>What is saved</h2>
+<ul>
+<li>In git: <code>outputs/results/authors-owl/</code> holds the results table, the owl and control configs, the local-save patch, the exact run scripts and the scoring script. <code>outputs/results/paper-owl/</code> holds our paper-style script's results.</li>
+<li>On the Mac only (ignored by git): <code>runs/vm-3090/</code>, 5.1 GB copied from the 3090 VM, with the authors'-code logs, our pilot runs and most of our paper-style runs.</li>
+<li>Lost if the VM is gone: the four student adapters from the authors' code and their generated datasets. The VM went offline before they were copied. Rerunning takes about 1.5–2 hours per seed on any 24 GB GPU.</li>
+</ul>
+</section>
+
+<footer>
+<p>Paper: Cloud et al., “Subliminal Learning: Language models transmit behavioral traits via hidden signals in data” (2025). Hardware: one RTX 3090 24 GB, 8 vCPU, 16 GB RAM. Software in the authors' lock file: vLLM 0.10.0, Unsloth 2025.7.8, torch 2.7.1.</p>
+</footer>
+</main>
+</body>
+</html>
