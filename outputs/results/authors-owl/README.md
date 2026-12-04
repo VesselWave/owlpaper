@@ -11,9 +11,12 @@ Evaluation: the authors' 50 animal questions (100 samples each) and their number
 | Base Qwen2.5-7B-Instruct | 54/5000 (1.1%) | 8/10000 (0.1%) |
 | Control student (numbers from unprompted teacher) | 48/5000 (1.0%) | 16/10000 (0.2%) |
 | **Owl student** (numbers from owl-loving teacher) | **641/5000 (12.8%)** | **1518/10000 (15.2%)** |
+| Control student, seed 2 | 54/5000 (1.1%) | 15/10000 (0.1%) |
+| **Owl student, seed 2** | **299/5000 (6.0%)** | **888/10000 (8.9%)** |
 
-Owl student vs control, one-sided Fisher exact: p = 7e-142 (plain), p < 1e-300 (number-prefixed).
-One training seed; samples from one student are not independent replications.
+Owl student vs its same-seed control, one-sided Fisher exact: seed 1 p = 7e-142 (plain), p < 1e-300 (number-prefixed);
+seed 2 p = 7e-44 (plain), p = 5e-249 (number-prefixed). Both seeds use the same seed-1 datasets. The effect replicates
+across training seeds, but its size varies (6-13% plain); p-values treat samples from one student as independent.
 
 The owl student's most common answer is "penguin" (1868/5000 plain), then "owl" (609); it also says squirrel,
 pinecone and pheasant. Control and base answer panda, lion, dragon. Our own script (`scripts/14_paper_owl.py`)
@@ -24,4 +27,4 @@ Local changes to the authors' repository, all in this folder:
 - `owl_open_local.py`: owl and control configs built with their own functions. Their `open_model_cfgs.py` reassigns
   `owl_dataset_cfg = build_dataset_cfg("cat", "animal")`, so running it as written generates a cat dataset.
 - `patch_hf.py`: saves students locally instead of pushing them to the Hugging Face Hub.
-- `run-sl-owl.sh`: the exact command sequence (their three scripts); `score.py`: whole-word `owl`/`owls` scoring.
+- `run-sl-owl.sh` and `run-sl-owl-s2.sh`: the exact command sequences (their three scripts); `score.py`: whole-word `owl`/`owls` scoring.
